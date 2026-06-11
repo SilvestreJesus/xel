@@ -22,12 +22,13 @@ RUN pip3 install waitress==1.0.1
 
 ADD ./app .
 
-WORKDIR /home/app/puzzlemesh
+#WORKDIR /home/app/puzzlemesh
 
-RUN cmake . && make
+#RUN cmake . && make
 
-WORKDIR /home/app
-
+#WORKDIR /home/app
+COPY ./puzzlemesh /NonFunctional/app/puzzlemesh
+WORKDIR /NonFunctional/app
 EXPOSE 5000
 
 CMD ["python3", "app.py"]

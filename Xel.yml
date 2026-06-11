@@ -13,6 +13,14 @@ services:
     entrypoint: ["/bin/sh", "/docker-entrypoint.sh"]
     networks:
       - service_mesh
+    depends_on:
+      - coordinator
+      - coordinator2
+
+
+
+
+
 
   xel_gui:  # Graphic user interface
     image: xel_gui:v2.0
