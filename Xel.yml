@@ -18,10 +18,6 @@ services:
       - coordinator2
 
 
-
-
-
-
   xel_gui:  # Graphic user interface
     image: xel_gui:v2.0
     container_name: xelhua_gui
@@ -41,6 +37,8 @@ services:
       placement: 
         constraints: 
           - node.role == manager
+    volumes:
+    - ./php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
   
   coordinator2: # COORDINATOR
     image: xel_coordinator:v2.0
@@ -164,6 +162,7 @@ services:
       - service_mesh
     volumes:
       - '/var/run/docker.sock:/var/run/docker.sock'
+      - ./localdata:/home/app/localdata
       - "./resources.json:/home/app/resources.json"
       - "./BuildingBlocks:/home/app/BuildingBlocks"
       - "./build.sh:/home/app/build.sh"

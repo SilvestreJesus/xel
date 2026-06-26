@@ -1,6 +1,6 @@
 FROM ubuntu:22.04
 
-WORKDIR /home/app/
+# 1. Instalar dependencias del sistema de una sola vez
 
 RUN apt-get update && apt-get install -y \
     build-essential \
@@ -8,29 +8,28 @@ RUN apt-get update && apt-get install -y \
     git \
     python3 \
     python3-pip \
-    python3-dev
+    python3-dev \
+    libcurl4-openssl-dev \
+    libboost-all-dev \
+    libjsoncpp-dev \
+    nlohmann-json3-dev \
+    && rm -rf /var/lib/apt/lists/*
 
+WORKDIR /home/app/
+
+# 2. Instalar dependencias de Python
 ADD ./app/requirements.txt .
+RUN pip3 install --no-cache-dir -r requirements.txt \
+    && pip3 install plotly==5.3.1 kaleido Flask-Cors psutil waitress==1.0.1
 
-RUN pip3 install --no-cache-dir -r requirements.txt
-
-RUN pip3 install plotly==5.3.1
-RUN pip3 install -U kaleido
-RUN pip3 install Flask-Cors
-RUN pip3 install psutil
-RUN pip3 install waitress==1.0.1
-
+# 3. Copiar el resto del código
 ADD ./app .
 
-#WORKDIR /home/app/puzzlemesh
+# 4. Compilar puzzlemesh
+WORKDIR /home/app/puzzlemesh
+RUN rm -f CMakeCache.txt && rm -rf CMakeFiles && cmake . && make
 
-#RUN cmake . && make
-
-#WORKDIR /home/app
-COPY ./puzzlemesh /NonFunctional/app/puzzlemesh
-WORKDIR /NonFunctional/app
+# 5. Volver al directorio principal y ejecutar
+WORKDIR /home/app
 EXPOSE 5000
-
 CMD ["python3", "app.py"]
-
-

@@ -1,0 +1,11 @@
+# Excluir archivos de CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Excluir otros archivos no necesarios
+*.o
+*.a
+__pycache__/
+*.pyc

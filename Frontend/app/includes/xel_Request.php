@@ -43,7 +43,10 @@ if(isset($_POST['REQUEST']) && isset($_POST['SERVICE'])){
 		'x-access-token:'.$access_token)                                                                       
 	);																											
 	$result = curl_exec($ch);
-
+	if(curl_errno($ch)){
+		echo 'Error de cURL: ' . curl_error($ch);
+	}
+    curl_close($ch);
 	$httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 	http_response_code($httpcode);
 	print_r($result);
